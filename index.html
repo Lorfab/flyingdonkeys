@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empoli Hockey - Il futuro dell'Hockey Inline a Empoli</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+header img {
+    height: 160px !important; /* Dimensione molto più grande */
+    width: auto;
+    transition: transform 0.3s ease;
+    /* Rende il logo parte dello sfondo se il fondo del logo è nero */
+    mix-blend-mode: screen; 
+    /* Opzionale: aumenta leggermente contrasto e luminosità per farlo risaltare */
+    filter: brightness(1.1) contrast(1.1); 
+}
+
+header img:hover {
+    transform: scale(1.1); /* Effetto ingrandimento al passaggio del mouse */
+}
+
+/* Regolazione per schermi piccoli */
+@media (max-width: 768px) {
+    header img {
+        height: 80px !important;
+    }
+}
+        /* Stili Custom */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Kanit', sans-serif;
+            overflow-x: hidden; /* Evita scroll orizzontale */
+        }
+        .hero-section {
+            background-image: url('https://i.ibb.co/qLwtc3XG/hero1.jpg'); /* Immagine generata, sostituiscila con quella definitiva */
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed; /* Parallax effect */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        .text-neon-yellow {
+            color: #CCFF00; /* Giallo neon */
+        }
+        .bg-neon-yellow {
+            background-color: #CCFF00; /* Giallo neon */
+        }
+        .text-blue-dark {
+            color: #0F172A; /* Blu quasi nero */
+        }
+        .bg-blue-dark {
+            background-color: #0F172A;
+        }
+        .border-neon-yellow {
+            border-color: #CCFF00;
+        }
+        .card-discipline {
+            transition: transform 0.3s ease-in-out;
+        }
+        .card-discipline:hover {
+            transform: translateY(-10px);
+        }
+        .discipline-inline {
+            grid-column: span 2; /* Rende la card dell'inline più grande */
+            grid-row: span 2;
+        }
+    </style>
+</head>
+<body class="bg-blue-dark text-white">
+
+    <header class="absolute top-0 left-0 w-full z-50 py-4 px-6 flex justify-between items-center bg-transparent">
+        <a href="#hero" class="flex items-center space-x-2 text-white text-2xl font-black uppercase tracking-wider">
+            <img src="https://i.ibb.co/nNJCkx2Q/Logo-removebg-preview.png" alt="Logo Empoli Hockey" class="h-10"> <span>Empoli Hockey</span>
+        </a>
+        <nav class="hidden md:flex space-x-8 text-lg font-semibold">
+            <a href="#corsi-giovanili" class="hover:text-neon-yellow transition duration-300">Corsi Giovanili</a>
+            <a href="#discipline" class="hover:text-neon-yellow transition duration-300">Discipline</a>
+            <a href="#chi-siamo" class="hover:text-neon-yellow transition duration-300">Chi Siamo</a>
+            <a href="#contatti" class="hover:text-neon-yellow transition duration-300">Contatti</a>
+            <a href="#" class="bg-neon-yellow text-blue-dark py-2 px-5 rounded-full hover:bg-white transition duration-300">Prova Gratuita</a>
+        </nav>
+        <button id="mobile-menu-button" class="md:hidden text-white text-3xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-blue-dark p-6 z-40 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <div class="flex justify-end mb-8">
+            <button id="close-mobile-menu" class="text-white text-3xl focus:outline-none">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-6 text-2xl font-bold text-center">
+            <a href="#corsi-giovanili" class="hover:text-neon-yellow transition duration-300">Corsi Giovanili</a>
+            <a href="#discipline" class="hover:text-neon-yellow transition duration-300">Discipline</a>
+            <a href="#chi-siamo" class="hover:text-neon-yellow transition duration-300">Chi Siamo</a>
+            <a href="#contatti" class="hover:text-neon-yellow transition duration-300">Contatti</a>
+            <a href="#" class="bg-neon-yellow text-blue-dark py-3 px-6 rounded-full mt-6 hover:bg-white transition duration-300">Prova Gratuita</a>
+        </nav>
+    </div>
+
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="relative z-10 p-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-black uppercase leading-tight mb-6 tracking-tighter text-shadow-lg">
+                Il futuro dell'Hockey a Empoli <span class="text-neon-yellow">è qui.</span> Unisciti al branco!
+            </h1>
+            <button class="bg-neon-yellow text-blue-dark font-black text-xl py-4 px-10 rounded-full hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-lg">
+                PRENOTA UNA PROVA GRATUITA
+            </button>
+        </div>
+    </section>
+
+    <section id="corsi-giovanili" class="bg-blue-dark py-20 px-5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-12 text-center md:text-left">
+                <h2 class="text-5xl font-black uppercase tracking-tighter mb-6">
+                    Scendi in pista con i <span class="text-neon-yellow">Flying Donkeys</span>
+                </h2>
+                <p class="text-lg mb-8 leading-relaxed opacity-90">
+                    Il settore giovanile dell'Empoli Hockey è il luogo dove nascono i campioni di domani. Un ambiente dinamico e sicuro dove i tuoi figli possono crescere, divertirsi e sviluppare abilità fisiche e sociali. Insegneremo loro il valore del lavoro di squadra, la disciplina e la passione per uno sport unico.
+                </p>
+                <ul class="text-lg space-y-3 mb-10 text-left mx-auto md:mx-0 max-w-md">
+                    <li><i class="fas fa-check-circle text-neon-yellow mr-3"></i> Sviluppo di coordinazione e agilità</li>
+                    <li><i class="fas fa-check-circle text-neon-yellow mr-3"></i> Spirito di squadra e fair play</li>
+                    <li><i class="fas fa-check-circle text-neon-yellow mr-3"></i> Allenatori qualificati e ambiente sicuro</li>
+                    <li><i class="fas fa-check-circle text-neon-yellow mr-3"></i> Divertimento garantito e nuove amicizie</li>
+                </ul>
+                <a href="#" class="bg-neon-yellow text-blue-dark font-bold py-4 px-8 rounded-full hover:bg-white transition-all duration-300 transform hover:scale-105 inline-block">
+                    SCOPRI I NOSTRI CORSI
+                </a>
+            </div>
+            <div class="md:w-1/2 relative">
+                <img src="https://i.ibb.co/MkRmw3G9/attrezzatura.jpg" alt="Bimbi Hockey Giovanile" class="rounded-2xl shadow-2xl border-4 border-neon-yellow w-full h-auto object-cover">
+                 <div class="absolute -bottom-8 -left-8 bg-blue-dark p-6 rounded-lg shadow-xl border-2 border-neon-yellow hidden lg:block">
+                    <p class="text-lg font-bold text-neon-yellow">Kit di prova incluso!</p>
+                    <p class="text-sm">Pattini, casco e protezioni per iniziare subito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gradient-to-r from-blue-900 to-blue-700 py-16 px-5 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-black uppercase mb-4 leading-tight">
+                Non aspettare: la tua <span class="text-neon-yellow">prima prova</span> è gratuita!
+            </h2>
+            <p class="text-xl opacity-90 mb-8">
+                Per tutti i nuovi iscritti under 14, offriamo 2 settimane di prova completamente gratuite. È l'occasione perfetta per scoprire la passione dell'hockey inline.
+            </p>
+            <a href="#contatti" class="bg-neon-yellow text-blue-dark font-black text-2xl py-5 px-12 rounded-full hover:bg-white transition-all duration-300 transform hover:scale-110 shadow-xl">
+                REGISTRATI ORA!
+            </a>
+            <p class="text-sm opacity-70 mt-4">Posti limitati per ogni corso.</p>
+        </div>
+    </section>
+
+    <section id="discipline" class="py-20 px-5">
+        <div class="max-w-6xl mx-auto text-center mb-16">
+            <h2 class="text-5xl font-black uppercase mb-4">
+                Le nostre <span class="text-neon-yellow">discipline</span>
+            </h2>
+            <p class="text-xl opacity-80 max-w-3xl mx-auto">
+                All'Empoli Hockey viviamo di sport su rotelle. Scopri l'adrenalina dell'hockey inline e le basi del pattinaggio.
+            </p>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="card-discipline md:col-span-2 relative overflow-hidden rounded-2xl shadow-xl bg-blue-800 border-4 border-neon-yellow p-8 flex flex-col justify-end min-h-[400px]">
+                <img src="http://www.empolihockey.it/newsite/wp-content/uploads/2019/03/carbo-player.jpg" alt="Hockey Inline" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                <div class="relative z-10">
+                    <h3 class="text-5xl font-black uppercase text-neon-yellow mb-3">Hockey Inline</h3>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Velocità, strategia e adrenalina pura. L'hockey inline è uno sport di squadra dinamico che ti terrà sempre sul filo del rasoio. Perfetto per chi ama l'azione e lo spirito competitivo.
+                    </p>
+                    <a href="#" class="bg-neon-yellow text-blue-dark font-bold py-3 px-6 rounded-full hover:bg-white transition duration-300">
+                        Scopri di più
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-discipline relative overflow-hidden rounded-2xl shadow-xl bg-blue-900 border-2 border-white p-8 flex flex-col justify-end min-h-[300px]">
+                <img src="http://www.empolihockey.it/newsite/wp-content/uploads/2019/07/dario.jpg" alt="Pattinaggio Corsa" class="absolute inset-0 w-full h-full object-cover opacity-20">
+                <div class="relative z-10">
+                    <h3 class="text-3xl font-bold uppercase mb-3">Pattinaggio Corsa</h3>
+                    <p class="text-base leading-relaxed mb-6 opacity-90">
+                        Metti alla prova la tua resistenza e velocità. Il pattinaggio corsa è disciplina, forza e controllo. Ideale per sviluppare la muscolatura e la coordinazione.
+                    </p>
+                    <a href="#" class="bg-white text-blue-dark font-bold py-2 px-5 rounded-full hover:bg-neon-yellow transition duration-300">
+                        Dettagli
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-discipline relative overflow-hidden rounded-2xl shadow-xl bg-blue-900 border-2 border-white p-8 flex flex-col justify-end min-h-[300px]">
+                <img src="http://www.empolihockey.it/newsite/wp-content/uploads/2019/04/artistico.jpg" alt="Pattinaggio Artistico" class="absolute inset-0 w-full h-full object-cover opacity-20">
+                <div class="relative z-10">
+                    <h3 class="text-3xl font-bold uppercase mb-3">Pattinaggio Artistico</h3>
+                    <p class="text-base leading-relaxed mb-6 opacity-90">
+                        Eleganza, grazia e precisione. Il pattinaggio artistico ti permette di esprimere la tua creatività con volteggi e figure spettacolari.
+                    </p>
+                    <a href="#" class="bg-white text-blue-dark font-bold py-2 px-5 rounded-full hover:bg-neon-yellow transition duration-300">
+                        Dettagli
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chi-siamo" class="bg-gray-800 py-20 px-5">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-black uppercase mb-4">
+                La Nostra <span class="text-neon-yellow">Storia</span>
+            </h2>
+            <p class="text-xl opacity-80 max-w-3xl mx-auto mb-12">
+                Dal 1995, l'Empoli Hockey è un punto di riferimento per lo sport su rotelle nel territorio. Costruiamo campioni e, soprattutto, persone.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="text-left">
+                    <p class="text-lg leading-relaxed mb-6">
+                        Nata dalla passione di un gruppo di visionari, la nostra società ha visto crescere generazioni di atleti, instillando in loro l'amore per lo sport e i valori fondamentali della vita. Con anni di esperienza e un team di allenatori dedicati, offriamo un percorso di crescita sportiva e personale.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Siamo più di un club, siamo una famiglia. Ogni giocatore, dal più piccolo al più esperto, è parte integrante della nostra storia e del nostro futuro.
+                    </p>
+                </div>
+                <div>
+                    <img src="https://i.ibb.co/XxbmnZjF/team.jpg" alt="Squadra Empoli Hockey" class="rounded-2xl shadow-2xl border-4 border-white transform rotate-3 hover:rotate-0 transition duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-blue-dark py-20 px-5">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-black uppercase mb-4">
+                Le loro <span class="text-neon-yellow">voci</span>
+            </h2>
+            <p class="text-xl opacity-80 max-w-3xl mx-auto mb-12">
+                Ascolta cosa dicono i nostri atleti e i loro genitori della loro esperienza con l'Empoli Hockey.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border-l-4 border-neon-yellow text-left">
+                    <i class="fas fa-quote-left text-4xl text-neon-yellow mb-4"></i>
+                    <p class="text-lg italic mb-6">"Mio figlio ha trovato una seconda famiglia qui. Ha imparato a pattinare e a giocare in squadra, ed è sempre entusiasta di andare agli allenamenti!"</p>
+                    <p class="font-bold text-neon-yellow">- Mamma di Marco, 8 anni</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border-l-4 border-neon-yellow text-left">
+                    <i class="fas fa-quote-left text-4xl text-neon-yellow mb-4"></i>
+                    <p class="text-lg italic mb-6">"L'Empoli Hockey mi ha dato l'opportunità di crescere come atleta e come persona. Gli allenatori sono fantastici e l'ambiente è super stimolante!"</p>
+                    <p class="font-bold text-neon-yellow">- Luca, Giocatore Under 16</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border-l-4 border-neon-yellow text-left">
+                    <i class="fas fa-quote-left text-4xl text-neon-yellow mb-4"></i>
+                    <p class="text-lg italic mb-6">"Consiglio a tutti i genitori di far provare l'hockey inline ai loro figli. È uno sport completo e all'Empoli c'è davvero un'ottima organizzazione."</p>
+                    <p class="font-bold text-neon-yellow">- Papà di Sofia, 10 anni</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatti" class="bg-gradient-to-r from-blue-900 to-blue-dark py-20 px-5 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-black uppercase mb-6">
+                Pronto a scendere in pista? <span class="text-neon-yellow">Contattaci!</span>
+            </h2>
+            <p class="text-xl opacity-90 mb-10">
+                Siamo pronti a rispondere a tutte le tue domande. Compila il modulo o usa i nostri contatti diretti.
+            </p>
+
+            <div class="bg-gray-800 p-10 rounded-2xl shadow-xl border-2 border-neon-yellow max-w-2xl mx-auto text-left">
+                <form class="space-y-6">
+                    <div>
+                        <label for="nome" class="block text-white text-lg font-semibold mb-2">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" class="w-full p-4 rounded-lg bg-blue-dark border border-gray-700 focus:border-neon-yellow focus:ring focus:ring-neon-yellow focus:ring-opacity-50 text-white" placeholder="Es: Mario Rossi">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-white text-lg font-semibold mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-4 rounded-lg bg-blue-dark border border-gray-700 focus:border-neon-yellow focus:ring focus:ring-neon-yellow focus:ring-opacity-50 text-white" placeholder="Es: mario.rossi@email.com">
+                    </div>
+                    <div>
+                        <label for="telefono" class="block text-white text-lg font-semibold mb-2">Telefono (opzionale)</label>
+                        <input type="tel" id="telefono" name="telefono" class="w-full p-4 rounded-lg bg-blue-dark border border-gray-700 focus:border-neon-yellow focus:ring focus:ring-neon-yellow focus:ring-opacity-50 text-white" placeholder="Es: 333 1234567">
+                    </div>
+                    <div>
+                        <label for="messaggio" class="block text-white text-lg font-semibold mb-2">Il tuo Messaggio</label>
+                        <textarea id="messaggio" name="messaggio" rows="5" class="w-full p-4 rounded-lg bg-blue-dark border border-gray-700 focus:border-neon-yellow focus:ring focus:ring-neon-yellow focus:ring-opacity-50 text-white" placeholder="Vorrei informazioni sui corsi giovanili..."></textarea>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="privacy" name="privacy" class="h-5 w-5 text-neon-yellow rounded focus:ring-neon-yellow">
+                        <label for="privacy" class="ml-2 text-sm text-gray-400">Accetto l'informativa sulla privacy</label>
+                    </div>
+                    <button type="submit" class="w-full bg-neon-yellow text-blue-dark font-black text-xl py-4 rounded-full hover:bg-white transition-all duration-300 transform hover:scale-105">
+                        INVIA LA RICHIESTA
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-12 flex justify-center space-x-8 text-2xl">
+                <a href="tel:+39123456789" class="text-white hover:text-neon-yellow transition duration-300" aria-label="Telefono"><i class="fas fa-phone"></i></a>
+                <a href="mailto:info@empolihockey.it" class="text-white hover:text-neon-yellow transition duration-300" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.facebook.com/empolihockey" target="_blank" class="text-white hover:text-neon-yellow transition duration-300" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/empolihockey" target="_blank" class="text-white hover:text-neon-yellow transition duration-300" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 py-12 px-5 text-center text-gray-400 text-sm">
+        <div class="max-w-6xl mx-auto">
+            <p>&copy; 2026 Empoli Hockey. Tutti i diritti riservati.</p>
+            <p class="mt-2">Via dello Sport, 10 - 50053 Empoli (FI) | P.IVA 1234567890</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-neon-yellow transition duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-neon-yellow transition duration-300">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling per le ancore
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Chiude il menu mobile dopo il click se è aperto
+                if (mobileMenu.classList.contains('translate-x-0')) {
+                    mobileMenu.classList.remove('translate-x-0');
+                    mobileMenu.classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        // Gestione del menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenu.classList.add('translate-x-0');
+        });
+
+        closeMobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-0');
+            mobileMenu.classList.add('-translate-x-full');
+        });
+
+        // Chiudi il menu mobile anche cliccando fuori (o su un link)
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('-translate-x-full');
+            });
+        });
+    </script>
+
+</body>
+</html>
